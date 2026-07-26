@@ -1,38 +1,268 @@
-.App {
-  text-align: center;
+/* src/App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #030b1c;
+  color: #1a202c;
+  line-height: 1.6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Hero main area  */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  background: #030b1c;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 45% 50%, rgba(22, 38, 92, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 70% 60%, rgba(18, 32, 78, 0.5) 0%, transparent 50%),
+    linear-gradient(160deg, #030b1c 0%, #0a1635 40%, #0d1a42 60%, #030b1c 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Smaller Black trapezoid corner overlays */
+.corner-trapezoid {
+  position: absolute;
+  background: #000;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.corner-trapezoid--tl {
+  top: 0;
+  left: 0;
+  width: min(18vw, 200px);
+  height: min(14vh, 140px);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.corner-trapezoid--br {
+  bottom: 0;
+  right: 0;
+  width: min(18vw, 200px);
+  height: min(14vh, 140px);
+  clip-path: polygon(100% 100%, 0 100%, 100% 0);
+}
+
+
+.deco-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.deco-dot--1 {
+  top: 18%;
+  left: 8%;
+}
+
+.deco-dot--2 {
+  bottom: 22%;
+  left: 46%;
+}
+
+.split-container {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 160px);
+  position: relative;
+  z-index: 1;
+}
+
+.left-panel {
+  flex: 0 0 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 2.5rem 3rem;
+  position: relative;
 }
 
-.App-link {
-  color: #61dafb;
+.left-panel-content {
+  width: 100%;
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
 }
 
-@keyframes App-logo-spin {
+.form-wrapper {
+  animation: slideIn 0.6s ease-out;
+}
+
+.form-header {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.form-header h2 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #e8eaf6;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.form-header p {
+  font-size: 1rem;
+  color: rgba(232, 234, 246, 0.75);
+}
+
+@keyframes slideIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateX(-30px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.right-panel {
+  flex: 0 0 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.woman-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center right;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .left-panel {
+    padding: 2rem;
+  }
+
+  .left-panel-content {
+    max-width: 480px;
+  }
+
+  .corner-trapezoid--tl,
+  .corner-trapezoid--br {
+    width: min(22vw, 160px);
+    height: min(12vh, 120px);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .split-container {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .left-panel {
+    flex: 0 0 auto;
+    padding: 2.5rem 1.5rem 2rem;
+    order: 2;
+  }
+
+  .left-panel-content {
+    max-width: 100%;
+  }
+
+  .right-panel {
+    flex: 0 0 auto;
+    height: 360px;
+    width: 100%;
+    order: 1;
+  }
+
+  .woman-image {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .form-header {
+    text-align: center;
+  }
+
+  .form-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-header p {
+    font-size: 0.9rem;
+  }
+
+  .deco-dot--1 {
+    top: 12%;
+    left: 6%;
+  }
+
+  .deco-dot--2 {
+    bottom: 55%;
+    left: 50%;
+  }
+
+  .corner-trapezoid--tl,
+  .corner-trapezoid--br {
+    width: 140px;
+    height: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .left-panel {
+    padding: 2rem 1rem;
+  }
+
+  .right-panel {
+    height: 280px;
+  }
+
+  .form-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .corner-trapezoid--tl,
+  .corner-trapezoid--br {
+    width: 100px;
+    height: 80px;
+  }
+
+  .deco-dot {
+    width: 8px;
+    height: 8px;
   }
 }

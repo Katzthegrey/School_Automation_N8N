@@ -1,0 +1,98 @@
+/* src/components/Header/Header.css */
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 50%, #1a1a2e 100%);
+  color: white;
+  padding: 16px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-icon {
+  font-size: 2.5rem;
+  position: absolute;
+  left: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s ease;
+}
+
+.header-icon:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.header-text {
+  text-align: center;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.header-subtitle {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  margin: 2px 0 0;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: 14px 0;
+  }
+  
+  .header-icon {
+    font-size: 2rem;
+    left: 16px;
+  }
+  
+  .header-title {
+    font-size: 1.3rem;
+  }
+  
+  .header-subtitle {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 0;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    padding: 0 16px;
+  }
+  
+  .header-icon {
+    position: relative;
+    left: 0;
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+  }
+  
+  .header-text {
+    text-align: center;
+  }
+  
+  .header-title {
+    font-size: 1.1rem;
+  }
+  
+  .header-subtitle {
+    font-size: 0.7rem;
+  }
+}
